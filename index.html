@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solder Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><b aria-hidden="true">↗</b><div><h1>Solder Reach</h1><p class="muted">手焊顺序与工具空间 · 正面装配</p></div></div>
+  <div class="row"><button id="reset">载入示例</button><label class="file">打开 PCB / JSON<input type="file" id="upload" hidden accept=".kicad_pcb,.json"></label><button id="save" class="primary">保存工程</button></div>
+</header>
+<div id="error" role="alert"></div>
+<div class="grid">
+<div class="stack">
+<aside>
+  <h2>下一步装哪颗？</h2>
+  <label>假设先装<select id="target"></select></label>
+  <label>观察焊点<select id="point"></select></label>
+  <div class="row"><button id="before">安装前</button><button id="after">安装后</button><button id="install">记为已装</button></div>
+  <p class="muted">只检查其它待装焊点。图上点击圆点即可定位。</p>
+</aside>
+<aside>
+  <h2>握持条件</h2>
+  <div class="fields" id="settings"></div>
+  <div class="row" id="angleBar"></div>
+  <p class="muted">板面朝上，画面右方为右手的中心方向。转板后按板坐标显示工具扇区。</p>
+</aside>
+<details><summary>手工编辑元件与焊点</summary>
+<p>单位 mm。x、y 是包围盒中心，w、d、h 为宽、深、高。pads 按板面绝对坐标填写，向右、向下为正。新元件先复制一行对象并更改编号。</p>
+<textarea id="parts" rows="13" spellcheck="false" aria-label="元件 JSON"></textarea>
+<button id="apply">应用元件表</button>
+</details>
+</div>
+<div class="stack">
+<section id="stage">
+  <div class="bar"><h2 id="heading">工具扇区</h2><button id="snapshot">导出 SVG</button></div>
+  <div id="view" class="view"></div>
+  <div class="bar muted"><span>● 绿色可达　● 橙色遮挡　● 黄色试装</span><span id="count"></span></div>
+  <div id="result" class="notice" aria-live="polite"></div>
+</section>
+<section>
+  <div class="bar"><h2>装配计划</h2><button id="report">下载报告</button></div>
+  <p id="fixed"></p><p id="rotate"></p>
+  <div class="wrap"><table><thead><tr><th>剩余焊点</th><th>安装前</th><th>安装后</th><th>可改板角</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div></div>
+<section style="margin-top:16px">
+  <h2>装配清单 · 高度需手工确认</h2>
+  <p class="muted" id="summary"></p>
+  <div class="wrap"><table><thead><tr><th>已装</th><th>元件</th><th>形状依据</th><th>宽 mm</th><th>深 mm</th><th>高 mm</th></tr></thead><tbody id="list"></tbody></table></div>
+</section>
+<footer>按直杆、轴对齐包围盒、离散角度估算。忽略目标自身、夹具、导线和手指，不能保证实际可操作性。导入仅支持正面焊盘与部分 F.Fab 轮廓，未知高度不会自动当成零。</footer>
+</main>
+<script src="pcb.js"></script>
+<script src="model.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body></html>
