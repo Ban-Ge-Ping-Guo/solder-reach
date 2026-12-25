@@ -53,3 +53,33 @@ test('invalid models are rejected',()=>{
   assert.throws(()=>M.checkTool({...tool,span:0}));
   assert.throws(()=>M.validate([{...parts[0],w:-3}]));
 });
+
+// Synthetic parser cases. No board files or embedded media are needed.
+const PCB=require('./pcb');
+test('only the adjacent malformed teardrop ratio is repaired in memory',()=>{
+  const raw='(kicad_pcb (pad (teardrops (curved_edges no)filter_ratio 0.35) (enabled yes))) (zone (id 4)))';
+  const good=raw.replace('filter_ratio','(filter_ratio');
+  const actual=PCB.read(raw);
+  assert.equal(actual.repairs,1);
+  assert.equal(PCB.read(good).repairs,0);
+  assert.deepEqual(actual.board,PCB.parse(good));
+  assert.equal(PCB.one(PCB.one(actual.board,'zone'),'id')[1],'4');
+});
+test('quoted lookalikes, other parents and invalid ratios keep strict parsing',()=>{
+  const quoted='(kicad_pcb (note "(curved_edges no)filter_ratio 0.35)"))';
+  assert.equal(PCB.read(quoted).repairs,0);
+  for(const expr of [
+    '(zone (curved_edges no)filter_ratio 0.5))',
+    '(teardrops (curved_edges no)filter_ratio bad))',
+    '(teardrops (curved_edges no) filter_ratio 0.1))',
+    '(teardrops (other yes)filter_ratio 0.1))'
+  ])assert.throws(()=>PCB.read('(kicad_pcb '+expr+')'));
+});
+test('front importer reports repairs without losing following pads',()=>{
+  const sample='(kicad_pcb (footprint "Self" (at 0 0) (layer "F.Cu") (property "Reference" "R1") '+
+    '(pad "1" smd rect (at 1 2) (layers "F.Cu") (teardrops (curved_edges yes)filter_ratio 0.5))) '+
+    '(pad "2" smd rect (at 3 4) (layers "F.Cu"))))';
+  const result=M.fromPCB(sample);
+  assert.equal(result.repairs,1);
+  assert.deepEqual(result.parts[0].pads,[[1,2],[3,4]]);
+});

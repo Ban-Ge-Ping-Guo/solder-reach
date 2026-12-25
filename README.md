@@ -23,6 +23,14 @@ Start with [example.json](example.json). In the manual editor, paste the `parts`
 - **model.js** samples the sector at intervals up to 2°. A segment/box slab test expands each obstacle by the shaft radius, including height. This overestimates clearance requirements at corners. The preview truncates long rays on screen only. The order solver removes an accessible last part and repeats. Removing an obstacle cannot invalidate an earlier placement, so a feasible last part can always move to the end of any feasible plan. It seeks one feasible order without minimizing turns.
 - **app.js** owns selection, state transitions and SVG. **ui.js** handles local files. Up to 150 parts and 1,500 pads for inspection, 50 parts and 320 pads for full plans.
 
+## KiCad import checks
+
+Open a copy with saved front footprints. If the component table reports unknown heights, complete them before interpreting any reach result. A file can import successfully and still exceed the smaller planning limits, or contain omitted parts on the other side.
+
+The reader handles one malformed teardrop setting encountered in supplied demo boards. A missing opening delimiter is inferred only for a numeric `filter_ratio` immediately following `curved_edges` under `teardrops`. The UI reports how many were inferred. This is an in-memory compatibility step. It never writes the source PCB or uses the ratio as geometry. Other unmatched parentheses still stop import.
+
+Read-only checks used demo files distributed with KiCad 9.0.9 and 10.0.3. The UI size limit excluded one and two files respectively. Of the remaining samples, 16/19 and 14/17 passed front-part extraction. The two sets overlap. These counts measure parsing and height gating only, without checking physical dimensions or assembly feasibility against manufactured boards. Missing or duplicate designators and large boards can still fail.
+
 ## Verification and limits
 
 Run `node --test` with Node 20+. The synthetic fixtures test plate rotation, low obstacles, forward replay of a reverse plan, mutual blockage, board transforms and invalid inputs.

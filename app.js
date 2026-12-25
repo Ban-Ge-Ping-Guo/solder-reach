@@ -115,7 +115,8 @@ loadFile((text,name)=>{
   if(/\.json$/i.test(name))load(JSON.parse(text));
   else {
     const b=Reach.fromPCB(text);
-    load({parts:b.parts,note:'导入 '+b.parts.length+' 颗，略过 '+b.skipped+' 颗。'+b.estimated+' 颗仅由焊点估算。请核对所有外形并填入高度。'});
+    load({parts:b.parts,note:'导入 '+b.parts.length+' 颗，略过 '+b.skipped+' 颗。'+b.estimated+' 颗仅由焊点估算。请核对所有外形并填入高度。'+
+      (b.repairs?'仅解析时补齐 '+b.repairs+' 处泪滴设置缺失的左括号，原文件未改。':'')});
   }
 });
 load({parts:demo});

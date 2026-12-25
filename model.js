@@ -97,7 +97,7 @@ const Reach = (()=>{
   }
   function fromPCB(text){
     const {all,one,xy}=pcb;
-    const board=pcb.parse(text),parts=[];
+    const {board,repairs}=pcb.read(text),parts=[];
     let skipped=0,estimated=0;
     for(const fp of all(board,'footprint')){
       const at=one(fp,'at');
@@ -121,7 +121,7 @@ const Reach = (()=>{
       parts.push({id,x:(a+b)/2,y:(c+d)/2,w:Math.max(.1,b-a+(fallback?1:0)),d:Math.max(.1,d-c+(fallback?1:0)),h:null,installed:false,pads,outline:fallback?'pads':'F.Fab'});
     }
     validate(parts);
-    return {parts,skipped,estimated};
+    return {parts,skipped,estimated,repairs};
   }
   return {settings,validate,checkTool,hits,rays,review,order,fromPCB};
 })();
