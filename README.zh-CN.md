@@ -1,5 +1,7 @@
 # Solder Reach · 最后一焊
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。试装器件，再旋转 90 度，复查焊点是否可达。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)
 
 ![solder-reach in the browser](docs/preview.jpg)

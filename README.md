@@ -1,5 +1,7 @@
 # Solder Reach
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Test-fit the part, then rotate it 90 degrees and recheck access to the joint. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文说明](README.zh-CN.md)
 
 ![solder-reach in the browser](docs/preview.jpg)
